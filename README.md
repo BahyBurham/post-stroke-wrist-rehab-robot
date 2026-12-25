@@ -16,7 +16,7 @@ Post-stroke upper-limb rehabilitation requires safe, repeatable, and load-adapti
 
 | Full Anatomical Exoskeleton Render (`CATIA V5`) | Full-ROM Kinematics Sweep (`-70°` Extension $\leftrightarrow$ `+80°` Flexion) |
 | :---: | :---: |
-| <img src="./assets/render_03_with_arm_iso.png" alt="Wrist Rehabilitation Robot with Anatomical Forearm and Hand" width="460" /> | <img src="./assets/WristRehab_Kinematics_Sim.gif" alt="Wrist Rehabilitation Robot Kinematics Simulation GIF" width="460" /> |
+| <img src="./assets/Fig_4_1_Assembly_Arm_Clean.png" alt="Wrist Rehabilitation Robot with Anatomical Forearm and Hand" width="460" /> | <img src="./assets/WristRehab_Kinematics_Sim.gif" alt="Wrist Rehabilitation Robot Kinematics Simulation GIF" width="460" /> |
 
 ---
 
@@ -65,7 +65,7 @@ Both a **34-instance coupled full-assembly model** (anchored at the four `P26` n
 
 | 34-Instance Coupled Full-Assembly Von Mises (`11.35 MPa`) | Critical Load-Bearing Component FEA Contours |
 | :---: | :---: |
-| <img src="./fea_abaqus/plots/01_App_FullAssembly_VonMises.png" width="460" /> | <img src="./fea_abaqus/plots/Fig_4_3c_Secondary_FEA_Clean.png" width="460" /> |
+| <img src="./fea_abaqus/plots/FullAssembly_VonMises.png" width="460" /> | <img src="./fea_abaqus/plots/Fig_4_3c_Secondary_FEA_Clean.png" width="460" /> |
 
 ---
 
