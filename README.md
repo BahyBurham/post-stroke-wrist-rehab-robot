@@ -1,69 +1,91 @@
-# Multi-Mode, Load-Aware Robot for Post-Stroke Wrist Rehabilitation
+# Design and Control of a Multi-Mode, Load-Aware Robot for Post-Stroke Wrist Rehabilitation
 
 ![Domain](https://img.shields.io/badge/Domain-Rehabilitation_Robotics-06B6D4?style=flat-square)
-![CAD](https://img.shields.io/badge/CAD-CATIA_V5-005386?style=flat-square)
-![MCU](https://img.shields.io/badge/MCU-STM32_Nucleo--F401RE-03234B?style=flat-square)
-![Safety](https://img.shields.io/badge/Safety-Triple--Layer_Biomechanical_Protection-EF4444?style=flat-square)
+![CAD](https://img.shields.io/badge/CAD-CATIA_V5_(Zero_Clash_%7C_39_Constraints)-005386?style=flat-square)
+![FEA](https://img.shields.io/badge/FEA-SIMULIA_Abaqus_(34--Instance_Coupled_%7C_SF_≥_6.29)-1E3A8A?style=flat-square)
+![MCU](https://img.shields.io/badge/MCU-STM32_Nucleo--F411RE-03234B?style=flat-square)
+![Control](https://img.shields.io/badge/Control-Load--Aware_Dual--Cascade_(95.1%25_Disturbance_Reduction)-10B981?style=flat-square)
 
-> **Author:** Bahy Burham — *Mechatronics Engineering, Sakarya University of Applied Sciences (SUBÜ)*
-
----
-
-## Overview
-
-Stroke survivors frequently suffer from upper-limb motor impairment, spasticity, and reduced wrist range of motion (`flexion / extension`). Manual physiotherapy is labor-intensive and lacks quantitative repeatability.
-
-This project presents the complete **3D mechanical CAD assembly (`CATIA V5`), embedded power/sensing hardware integration, and multi-mode control architecture** of a **load-aware desktop wrist rehabilitation robot** engineered to deliver **Passive**, **Active-Assisted**, and **Active-Resisted** therapy modes while continuously supervising patient interaction torque via motor current sensing.
-
-<p align="center">
-  <img src="./assets/catia_assembly_views.png" alt="CATIA V5 Exterior, Internal Exposed, and Top Component Views" width="100%" />
-</p>
+> **Author:** Bahy Burham — *Department of Mechatronics Engineering, Sakarya University of Applied Sciences (SUBÜ)*
 
 ---
 
-## System & Functional Architecture
+## Executive Summary
 
-<p align="center">
-  <img src="./assets/system_architecture_diagram.png" alt="Wrist Rehabilitation Robot Overall System Architecture" width="100%" />
-</p>
+Post-stroke upper-limb rehabilitation requires safe, repeatable, and load-adaptive actuation across wrist flexion and extension. This capstone engineering project delivers the complete **3D mechanical design (`CATIA V5`), 2D manufacturing drawings, 34-instance coupled Finite Element Analysis (`SIMULIA Abaqus`), embedded circuit architecture (`STM32 Nucleo-F411RE`), and Load-Aware Dual-Cascade control validation (`MATLAB & Simulink`)** for a desktop 1-DOF wrist rehabilitation robot operating across **Passive**, **Active-Assisted**, and **Active-Resisted** therapy protocols.
 
-| Overall Input-Output Boundary | Functional Subsystem Decomposition |
+| Full Anatomical Exoskeleton Render (`CATIA V5`) | Full-ROM Kinematics Sweep (`-70°` Extension $\leftrightarrow$ `+80°` Flexion) |
 | :---: | :---: |
-| <img src="./assets/functional_io_diagram.png" alt="Input Output Representation" width="460" /> | <img src="./assets/subsystem_decomposition.png" alt="Function Structure Decomposition" width="460" /> |
+| <img src="./assets/render_03_with_arm_iso.png" alt="Wrist Rehabilitation Robot with Anatomical Forearm and Hand" width="460" /> | <img src="./assets/WristRehab_Kinematics_Sim.gif" alt="Wrist Rehabilitation Robot Kinematics Simulation GIF" width="460" /> |
 
 ---
 
-## Mechanical & Hardware Engineering (`CATIA V5`)
+## 1. Mechanical Design, Concept Trade-Off & 2D Drafting (`CATIA V5`)
 
-### 1. Structural & Ergonomic Assembly Breakdown
-- **Ergonomic Forearm Cradle (`P03`, `P04`):** Padded forearm support aligned coaxially with the anatomical wrist flexion/extension joint axis (`P06 Wrist Rotation Shaft`) and moving hand platform + hub (`P07`).
-- **Synchronous Timing-Belt Drivetrain (`34T / 100T`):** Low-backlash torque amplification coupling a `24 V` `70:1` encoder-equipped `37D` gearmotor to the wrist shaft supported by dual `6001` deep-groove ball bearings (`S02`).
-- **Hard Mechanical Range-of-Motion Stops (`+80°` Flexion / `-70°` Extension):** Dedicated rotating stop arm (`P17_A`) engaging rigid physical flexion (`P17_B`) and extension (`P17_C`) blocks to guarantee anatomical safety independent of software.
+- **Kinematics & Drivetrain (`N = 205.88:1`):** Pololu `37D` `24V` `70:1` encoder gearmotor (`64 CPR`) coupled to an `HTD 3M` synchronous timing-belt stage (`34T` pinion $\rightarrow$ `100T` driven pulley, $i_b = 2.9412$, center distance $C = 92.20\text{ mm}$), delivering high torque density with smooth belt compliance.
+- **Verified Mass & Inertia Budget:** Total moving wrist assembly mass **`0.6801 kg`** ($J_{\text{mech}} \approx 0.00126\text{ kg}\cdot\text{m}^2$) across `Steel` (`P06`, `P15`, `P16`), `Al 6061-T6` (`P01`, `P05`, `P07–P11`, `P17`), `ABS` (`P02`, `P03`, `P27` belt guard), `Medical EVA Foam` (`P04`, `P19`), and `Nylon` straps (`P18_A/B`); total frame mass **`3.30 kg`** (`~3.74 kg` fully populated).
+- **Zero-Clash Verification:** `31` exact surface contacts (`0.00 mm`) and **`0` mechanical interferences** across `-70°`, `0°`, and `+80°`, protected by physical hard stops (`P17_A` rotating stop arm + `P17_B/C` flexion/extension blocks).
 
-<p align="center">
-  <img src="./assets/catia_structural_parts.png" alt="CATIA V5 Structural Parts Breakdown" width="96%" />
-</p>
-
-| Wrist Shaft, Hand Hub & Deep-Groove Bearings | Pulleys, Motor Mount & Synchronous Belt Drive |
+| Conceptual Drivetrain Trade-Off (`DS1` vs `DS2` vs `DS3`) | Exterior, Internal Electronics & Top Packaging Views |
 | :---: | :---: |
-| <img src="./assets/catia_shaft_and_hub.png" alt="Shaft, Hand Hub and Bearings" width="460" /> | <img src="./assets/catia_belt_drivetrain.png" alt="Timing Belt Drivetrain" width="460" /> |
+| <img src="./assets/Fig_3_3b_Design_Alternatives.png" alt="Design Alternatives Comparison" width="460" /> | <img src="./assets/Fig_3_5_Assembly_Views_Clean.png" alt="Exterior Internal and Top Assembly Views" width="460" /> |
+
+### Manufacturing Technical Drawings (`.CATDrawing` & `.PDF`)
+Six complete 2D manufacturing drawings with orthographic views, tolerances, and section callouts are included in [`cad/drawings_2d/`](./cad/drawings_2d/):
+
+| Main Assembly Drawing (`Drawing_01`) | Driven Timing Pulley (`Drawing_06`) |
+| :---: | :---: |
+| <img src="./cad/drawings_2d/Drawing_01_Main_Assembly.png" width="450" /> | <img src="./cad/drawings_2d/Drawing_06_P08_LargePulley.png" width="450" /> |
 
 ---
 
-### 2. Core Mechatronic Subsystems (BOM)
+## 2. Embedded Hardware & Electrical Architecture (`STM32 Nucleo-F411RE`)
 
-| Subsystem | Selected Hardware | Engineering Function |
-| :--- | :--- | :--- |
-| **Embedded Controller** | `STM32 Nucleo-F401RE` | PID/cascade motion loop, encoder decoding, ADC current monitoring, mode supervision |
-| **Primary Actuator** | `24 V 37D` Gearmotor (`70:1`) + Encoder | High-torque wrist rotation with closed-loop position & angular speed feedback |
-| **Power Stage** | `BTS7960` Dual H-Bridge (`43 A`) | Bidirectional high-current PWM motor drive |
-| **Load Awareness** | `ACS712` Hall-Effect Current Sensor | Real-time motor current / resistive torque estimation & spasticity overload cutoff |
-| **Operator HMI** | `2.8" ILI9341` Touch TFT Display | Therapy mode selection (`Passive / Assist / Resist`), ROM & speed configuration |
-| **Emergency Safety** | `ZB4BS834` Industrial Mushroom E-Stop | Independent hardware motor power interruption |
+| System Functional Architecture | Electrical Circuit & Pinout Schematic |
+| :---: | :---: |
+| <img src="./assets/Fig_3_4_System_Architecture.png" alt="System Architecture" width="460" /> | <img src="./assets/Fig_3_5_Circuit_Schematic.png" alt="Full Electrical Circuit Schematic" width="460" /> |
 
-<p align="center">
-  <img src="./assets/bts7960_driver_render.png" alt="BTS7960 High-Current Motor Driver Render" width="380" />
-</p>
+- **Controller:** `STM32 Nucleo-F411RE` (`ARM Cortex-M4F`) sampling quadrature encoder feedback, `ACS712-05B` (`±5A`, `185 mV/A` with RC anti-aliasing + Op-Amp level conditioning to `3.3V` ADC), and SPI `2.8" ILI9341` resistive touch HMI.
+- **Power & Triple-Layer Safety:** `24V DC` supply routed through rear fused switch module (`P23`) and independent `ZB4BS834` mushroom E-Stop (`P21` collar) directly interrupting `BTS7960` (`43A`) H-Bridge motor power, backed by firmware current/angle bounds and `Al 6061-T6` hard stops (`+80° / -70°`).
+
+---
+
+## 3. Coupled Full-Assembly & Component Structural FEA (`SIMULIA Abaqus`)
+
+Both a **34-instance coupled full-assembly model** (anchored at the four `P26` neoprene feet) and high-density **10-node quadratic tetrahedral (`C3D10`) component simulations** were automated via Python scripting in **SIMULIA Abaqus**:
+
+| Component / Simulation Job | Material | Mesh (`C3D10`) | Applied Load | Peak Von Mises | Max Deflection | Safety Factor (`SF`) |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| **`Job_FullAssembly` (34 Coupled Parts)** | Multi-Material | Coupled Assembly | Worst-case operating torque | **`11.35 MPa`** | `0.1502 mm` | **Verified Safe** |
+| **`P06` Wrist Rotation Shaft** | Steel ($E=210\text{ GPa}$) | `16,189` elems (`25,122` nodes) | $T = 5.0\text{ N}\cdot\text{m} + F = 50\text{ N}$ | **`28.03 MPa`** | `0.0012 mm` | **`8.92 – 12.49`** |
+| **`P17_A` Rotating Safety Stop Arm** | Al 6061-T6 ($S_y=276\text{ MPa}$) | `9,947` elems (`15,575` nodes) | $F = 200\text{ N}$ hard stop impact | **`43.85 MPa`** | `0.0230 mm` | **`6.29`** |
+| **`P17_B` Flexion Stop Block** | Al 6061-T6 ($S_y=276\text{ MPa}$) | `7,467` elems (`11,278` nodes) | $F = 200\text{ N}$ hard stop impact | **`8.82 MPa`** | `0.0010 mm` | **`31.30`** |
+| **`P07` Moving Hand Platform + Hub** | Al 6061-T6 ($S_y=276\text{ MPa}$) | `26,247` elems (`41,268` nodes) | $F = 50\text{ N}$ patient load | **`3.44 MPa`** | `0.0278 mm` | **`80.16`** |
+| **`P05` Structural Side Plate** | Al 6061-T6 ($S_y=276\text{ MPa}$) | `28,706` elems (`44,075` nodes) | $F = 100\text{ N}$ bearing reaction | **`0.32 MPa`** | `0.0002 mm` | **`852.65`** |
+
+| 34-Instance Coupled Full-Assembly Von Mises (`11.35 MPa`) | Critical Load-Bearing Component FEA Contours |
+| :---: | :---: |
+| <img src="./fea_abaqus/plots/01_App_FullAssembly_VonMises.png" width="460" /> | <img src="./fea_abaqus/plots/Fig_4_3c_Secondary_FEA_Clean.png" width="460" /> |
+
+---
+
+## 4. Load-Aware Dual-Cascade Control Benchmark (`MATLAB & Simulink`)
+
+Because the `205.88:1` drivetrain is non-backdrivable, a **Matched Q-Filter Load Torque Estimator** ($\hat{\tau}_L$) estimates patient resistive/assistive wrist torque from motor current and angular acceleration without an expensive external rotary torque transducer, feeding a **Load-Aware Dual-Cascade PI-PI Controller** (`500 Hz` discrete loop):
+
+| Controller Architecture | Load Case (`L2 = 2.2 N·m` Spasticity Step) | Overshoot (`%`) | Settling Time (`s`) | Max Disturbance Drop (`deg`) | Torque Est. RMSE (`N·m`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline Single-Loop PID** | `2.2 N·m` | `9.92%` | `2.80 s` | `6.40°` | `0.1884` |
+| **Dual-Cascade PI-PI** | `2.2 N·m` | `1.65%` | `0.98 s` | `0.75°` | `0.0865` |
+| **Load-Aware Cascade (Proposed)** | **`2.2 N·m`** | **`1.37%`** | **`1.11 s`** | **`0.31°` (-95.1% drop)** | **`0.0136`** |
+
+| Step Response & Controller Comparison | Load Disturbance Rejection (`L0 / L1 / L2`) |
+| :---: | :---: |
+| <img src="./matlab_simulink/plots/Fig_4_4_StepResponse_Controllers.png" width="450" /> | <img src="./matlab_simulink/plots/Fig_4_5_LoadDisturbance_L0_L1_L2.png" width="450" /> |
+
+| Q-Filter Load Torque Estimator & RMSE | Multi-Mode Rehabilitation (`Passive / Assist / Resist`) |
+| :---: | :---: |
+| <img src="./matlab_simulink/plots/Fig_4_6_LoadEstimator_and_RMSE.png" width="450" /> | <img src="./matlab_simulink/plots/Fig_4_7_RehabModes.png" width="450" /> |
 
 ---
 
@@ -72,13 +94,20 @@ This project presents the complete **3D mechanical CAD assembly (`CATIA V5`), em
 ```text
 post-stroke-wrist-rehab-robot/
 ├── cad/
-│   └── main_assembly/
-│       ├── WristRehab_Main_Assembly.CATProduct      # Full CATIA V5 mechanical & electronics assembly
-│       ├── WRR_00_Master_Layout.CATPart             # Master kinematic & packaging layout
-│       ├── P01_Base.CATPart ... P17_C_Extension_Stop.CATPart
-│       ├── S02_Bearing_6001.CATPart & S03_Timing_Belt.CATPart
-│       ├── TFT_2p8_ILI9341_TOUCH_LAYOUT.CATProduct
-│       └── ZB4BS834_ESTOP_HEAD_LAYOUT.CATProduct
-├── assets/                                          # System diagrams & multi-view CATIA V5 renders
+│   ├── parts/                    # 30+ CATIA V5 mechanical & anatomical part models (P01..P28)
+│   ├── step/                     # Universal STEP (.stp) geometry + assembly_transforms.csv
+│   ├── drawings_2d/              # 6 manufacturing drawings (.CATDrawing, .pdf & .png)
+│   └── design_alternatives/      # DS1 Direct-Drive, DS2 Geared & DS3 Belt concept models
+├── fea_abaqus/
+│   ├── WristRehab_FullAssembly_Complete.cae
+│   ├── scripts/                  # Python Abaqus CAE automation & ODB post-processing scripts
+│   └── plots/                    # Full-assembly & component Von Mises / displacement contours
+├── matlab_simulink/
+│   ├── WristRehab_LoadAware.slx & WristRehab_PID.slx
+│   ├── run_simulation.m, create_models.m, parameters.m, plot_rehab_modes.m
+│   ├── wrist_rehab_standalone_rk4_sim.m
+│   ├── Table_4_2_Control_Metrics.csv
+│   └── plots/                    # Simulink architectures & Chapter 4 comparative response plots
+├── assets/                       # High-res CAD renders, animated kinematics GIF & circuit schematic
 └── README.md
 ```

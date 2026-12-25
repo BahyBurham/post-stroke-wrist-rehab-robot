@@ -1,0 +1,7 @@
+=== Full Coupled Structural Assembly FEA (Job_FullAssembly) ===
+  Coupled Instances: 34 (4x P26 rubber feet, 4x P22 standoffs, 2x P02 bodies + Outside_Forearm_Support, primary P18_B/P23/P14)
+  Total Mesh: 28197 nodes, 100934 C3D4 elements
+  Boundary Condition: All 4 Rubber Feet Bottoms (Z=2 mm) ENCASTRE Fixed
+  Loads: 50 N Hand Pad + 30 N Forearm Pad + 9.81 m/s^2 Gravity
+  Global Max Von Mises Stress: 11.3481 MPa
+  Global Max Displacement U:   0.150193 mm

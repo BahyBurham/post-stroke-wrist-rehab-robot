@@ -1,0 +1,36 @@
+ALL 33 MECHANICAL STEP PARTS IN MODEL-FULLMECHASSEMBLY: VERIFIED SOLID
+
+=== P06 Wrist Rotation Shaft (T=5.0 N.m + F=50 N) (Job_P06_Shaft) ===
+  Material: Steel (E=210 GPa, Sy=250-350 MPa)
+  Mesh: 25122 nodes, 16189 C3D10 elements
+  Max Von Mises Stress: 28.0284 MPa
+  Max Displacement U:   0.001222 mm
+  Safety Factor (SF):   8.92 (at 250 MPa) to 12.49 (at 350 MPa)
+
+=== P07 Moving Hand Platform + Hub (F=50 N) (Job_P07_HandPlatform) ===
+  Material: Aluminum 6061-T6 (E=68.9 GPa, Sy=276 MPa)
+  Mesh: 41268 nodes, 26247 C3D10 elements
+  Max Von Mises Stress: 3.4430 MPa
+  Max Displacement U:   0.027798 mm
+  Safety Factor (SF):   80.16 (at 276 MPa)
+
+=== P17_B Flexion Stop Block (F=200 N) (Job_P17_B_StopBlock) ===
+  Material: Aluminum 6061-T6 (E=68.9 GPa, Sy=276 MPa)
+  Mesh: 11278 nodes, 7467 C3D10 elements
+  Max Von Mises Stress: 8.8167 MPa
+  Max Displacement U:   0.001018 mm
+  Safety Factor (SF):   31.30 (at 276 MPa)
+
+=== P17_A Rotating Stop Arm (F=200 N) (Job_P17_A_StopArm) ===
+  Material: Aluminum 6061-T6 (E=68.9 GPa, Sy=276 MPa)
+  Mesh: 15575 nodes, 9947 C3D10 elements
+  Max Von Mises Stress: 43.8530 MPa
+  Max Displacement U:   0.023033 mm
+  Safety Factor (SF):   6.29 (at 276 MPa)
+
+=== P05 Right Side Plate (F=100 N) (Job_P05_SidePlate) ===
+  Material: Aluminum 6061-T6 (E=68.9 GPa, Sy=276 MPa)
+  Mesh: 44075 nodes, 28706 C3D10 elements
+  Max Von Mises Stress: 0.3237 MPa
+  Max Displacement U:   0.000164 mm
+  Safety Factor (SF):   852.65 (at 276 MPa)
